@@ -1,0 +1,145 @@
+{
+  "examples": {
+    "create_user": {
+      "description": "Create a new user",
+      "method": "POST",
+      "endpoint": "/users",
+      "payload": {
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "age": 30
+      }
+    },
+    "update_user": {
+      "description": "Update an existing user",
+      "method": "PUT",
+      "endpoint": "/users/1",
+      "payload": {
+        "name": "John Smith",
+        "age": 31
+      }
+    },
+    "update_user_email": {
+      "description": "Update user email only",
+      "method": "PUT",
+      "endpoint": "/users/1",
+      "payload": {
+        "email": "john.smith@example.com"
+      }
+    },
+    "sample_users": [
+      {
+        "name": "Alice Johnson",
+        "email": "alice@example.com",
+        "age": 28
+      },
+      {
+        "name": "Bob Wilson",
+        "email": "bob@example.com",
+        "age": 35
+      },
+      {
+        "name": "Carol Davis",
+        "email": "carol@example.com",
+        "age": 42
+      },
+      {
+        "name": "David Brown",
+        "email": "david@example.com",
+        "age": 31
+      },
+      {
+        "name": "Eva Martinez",
+        "email": "eva@example.com",
+        "age": 26
+      }
+    ],
+    "curl_examples": {
+      "health_check": "curl http://localhost:8080/health",
+      "get_all_users": "curl http://localhost:8080/users",
+      "get_user_by_id": "curl http://localhost:8080/users/1",
+      "create_user": "curl -X POST http://localhost:8080/users -H \"Content-Type: application/json\" -d '{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"age\":30}'",
+      "update_user": "curl -X PUT http://localhost:8080/users/1 -H \"Content-Type: application/json\" -d '{\"name\":\"John Smith\",\"age\":31}'",
+      "delete_user": "curl -X DELETE http://localhost:8080/users/1"
+    },
+    "error_cases": {
+      "invalid_json": {
+        "description": "Invalid JSON syntax",
+        "payload": "{\"name\": \"John\", \"invalid\": json}"
+      },
+      "missing_required_fields": {
+        "description": "Missing required fields",
+        "payload": {
+          "name": "John Doe"
+        }
+      },
+      "invalid_email": {
+        "description": "Invalid email format",
+        "payload": {
+          "name": "John Doe",
+          "email": "invalid-email",
+          "age": 30
+        }
+      },
+      "invalid_age": {
+        "description": "Age out of valid range",
+        "payload": {
+          "name": "John Doe",
+          "email": "john@example.com",
+          "age": 200
+        }
+      },
+      "empty_name": {
+        "description": "Empty name field",
+        "payload": {
+          "name": "",
+          "email": "john@example.com",
+          "age": 30
+        }
+      }
+    },
+    "response_examples": {
+      "success_response": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "name": "John Doe",
+          "email": "john@example.com",
+          "age": 30,
+          "created_at": 1703123456
+        }
+      },
+      "error_response": {
+        "success": false,
+        "error": "Email already exists"
+      },
+      "users_list_response": {
+        "success": true,
+        "data": [
+          {
+            "id": 1,
+            "name": "Alice Johnson",
+            "email": "alice@example.com",
+            "age": 28,
+            "created_at": 1703123456
+          },
+          {
+            "id": 2,
+            "name": "Bob Wilson",
+            "email": "bob@example.com",
+            "age": 35,
+            "created_at": 1703123457
+          }
+        ]
+      },
+      "health_response": {
+        "success": true,
+        "data": {
+          "status": "healthy",
+          "users_count": 5,
+          "timestamp": 1703123456
+        }
+      }
+    }
+  }
+}
